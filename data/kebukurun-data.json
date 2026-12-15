@@ -1,0 +1,92 @@
+{
+  "event": {
+    "name": "KebukuRUN 2027",
+    "dateLabel": "MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, PERKEBUNAN DAN SAWAH KEBUKURAN",
+    "countdownTarget": "2027-08-16T05:30:00+07:00",
+    "rpcDate": "Sabtu, 15 Agustus 2027 • 09.00 – 16.00 WIB",
+    "raceDate": "Minggu, 16 Agustus 2027"
+  },
+  "routes": {
+    "2.5k": {
+      "title": "Fun Walk 2.5 KM",
+      "subtitle": "Start Basecamp → Putaran Dusun Kebukuran → Finish Basecamp",
+      "desc": "Rute santai dan datar dengan udara pagi yang menyegarkan, cocok untuk keluarga, anak-anak, dan peserta pemula.",
+      "split": "85% Road Desa • 15% Jalur Santai",
+      "elev": "~6 m",
+      "cot": "1 Jam",
+      "start": "06.45 WIB",
+      "coords": [
+        [-6.8912, 109.5385],
+        [-6.8895, 109.5410],
+        [-6.8878, 109.5392],
+        [-6.8901, 109.5368],
+        [-6.8912, 109.5385]
+      ]
+    },
+    "5k": {
+      "title": "5 KM Road To Trail",
+      "subtitle": "Start Basecamp → Jalan Aspal Desa → Jalur Kebun & Setapak → Finish",
+      "desc": "Ideal untuk pelari pemula yang ingin merasakan perpindahan dari jalan aspal menuju jalur tanah dan kebun tanpa tanjakan ekstrem.",
+      "split": "55% Road • 45% Trail",
+      "elev": "~9 m",
+      "cot": "1 Jam 30 Menit",
+      "start": "06.15 WIB",
+      "coords": [
+        [-6.8912, 109.5385],
+        [-6.8880, 109.5425],
+        [-6.8842, 109.5450],
+        [-6.8825, 109.5405],
+        [-6.8865, 109.5360],
+        [-6.8912, 109.5385]
+      ]
+    },
+    "10k": {
+      "title": "10 KM Road To Trail",
+      "subtitle": "Start Basecamp → Aspal Desa → Perkebunan & Persawahan → Finish",
+      "desc": "Menghadirkan variasi ritme lebih panjang melintasi jalur desa, area perkebunan, dan persawahan dengan kontrol pace yang terukur.",
+      "split": "45% Road • 55% Trail & Kebun",
+      "elev": "~10 m",
+      "cot": "2 Jam 30 Menit",
+      "start": "05.30 WIB",
+      "coords": [
+        [-6.8912, 109.5385],
+        [-6.8860, 109.5440],
+        [-6.8795, 109.5490],
+        [-6.8750, 109.5430],
+        [-6.8785, 109.5355],
+        [-6.8855, 109.5335],
+        [-6.8912, 109.5385]
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "category": "road",
+      "tag": "Fun Walk 2.5 KM",
+      "title": "Pagi Sejuk Desa Kebukuran",
+      "desc": "Peserta memulai langkah pagi di jalur desa yang tenang dengan udara sejuk dan sambutan hangat warga setempat.",
+      "imageUrl": ""
+    },
+    {
+      "category": "trail",
+      "tag": "5 KM Road To Trail",
+      "title": "Jalur Kebun & Pematang Hijau",
+      "desc": "Sensasi berpindah dari lintasan aspal menuju jalur setapak kebun yang rindang dan penuh nuansa alam.",
+      "imageUrl": ""
+    },
+    {
+      "category": "trail",
+      "tag": "10 KM Road To Trail",
+      "title": "Panorama Persawahan & Makadam",
+      "desc": "Jalur 10 KM menguji ketahanan ritme lari melalui kombinasi jalan desa, makadam, serta pemandangan hijau terbuka.",
+      "imageUrl": ""
+    }
+  ],
+  "googleSheetCsvUrl": "",
+  "results": [
+    { "rank": 1, "bib": "10K-001", "name": "Dimas Aditya", "category": "10 KM Road To Trail", "time": "00:44:18", "pace": "04:25 /km", "status": "FINISHER" },
+    { "rank": 2, "bib": "10K-014", "name": "Nadia Kusuma", "category": "10 KM Road To Trail", "time": "00:47:52", "pace": "04:47 /km", "status": "FINISHER" },
+    { "rank": 1, "bib": "5K-008", "name": "Rizky Ramadhan", "category": "5 KM Road To Trail", "time": "00:21:34", "pace": "04:18 /km", "status": "FINISHER" },
+    { "rank": 1, "bib": "FW-003", "name": "Keluarga Hendra", "category": "Fun Walk 2.5 KM", "time": "00:22:10", "pace": "08:52 /km", "status": "FINISHER" }
+  ]
+}
