@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — KebukuRUN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Barlow Condensed', sans-serif; }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 min-h-screen">
+
+  <!-- LOGIN GATE SEDERHANA -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-[#08140f] p-4">
+    <div class="bg-[#0d2118] border border-emerald-800/70 rounded-3xl p-8 max-w-md w-full text-white shadow-2xl">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Race Director Access</span>
+      <h1 class="font-display text-4xl font-extrabold uppercase mt-1">Admin KebukuRUN</h1>
+      <p class="text-xs text-stone-400 mt-2">Masukkan PIN panitia untuk mengelola tanggal, rute GPX, galery, dan race result.</p>
+
+      <form id="login-form" class="mt-6 space-y-4">
+        <input type="password" id="admin-pin-input" placeholder="Masukkan PIN (Default: kebukurun2027)" required class="w-full px-4 py-3 rounded-xl bg-[#08140f] border border-emerald-700 text-sm text-white focus:outline-none focus:border-amber-400" />
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#08140f] font-extrabold text-sm">
+          Masuk Dashboard Admin
+        </button>
+        <p id="login-error" class="hidden text-xs text-red-400 font-semibold">PIN salah. Silakan coba kembali.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD ADMIN UTAMA -->
+  <div id="admin-dashboard" class="hidden">
+    <header class="bg-[#08140f] text-white border-b border-emerald-900 sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="font-display text-2xl font-extrabold uppercase tracking-wider">KEBUKU<span class="text-amber-400">RUN</span> ADMIN</span>
+          <span class="block text-[11px] text-emerald-300">Pengelola Konten & Data Repository GitHub</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="index.html" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 text-xs font-bold text-emerald-200 border border-emerald-700">
+            Lihat Website ↗
+          </a>
+          <button type="button" onclick="downloadJsonFile()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#08140f] font-extrabold text-xs uppercase shadow-lg">
+            ⬇ Download kebukurun-data.json
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+      <!-- Info Alur Simpan ke GitHub -->
+      <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <strong>Cara Menerbitkan Perubahan:</strong> Setelah selesai mengubah data di bawah, klik tombol <strong>Download kebukurun-data.json</strong>, lalu upload file tersebut ke folder <code class="bg-amber-200/70 px-1.5 py-0.5 rounded">data/</code> di repository GitHub Anda.
+        </div>
+      </div>
+
+      <!-- 1. PENGATURAN TANGGAL & WAKTU -->
+      <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <h2 class="font-display text-2xl font-extrabold uppercase text-[#08140f]">1. Tanggal & Waktu Event</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Banner Tanggal & Lokasi Hero</label>
+            <input type="text" id="cfg-date-label" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">Target Countdown Flag-Off (ISO Format)</label>
+            <input type="text" id="cfg-countdown" placeholder="2027-08-16T05:30:00+07:00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. UPLOAD PETA ROUTE (.GPX) -->
+      <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold uppercase text-[#08140f]">2. Upload Peta Route (File .GPX)</h2>
+            <p class="text-xs text-stone-500">Ekspor file <code>.gpx</code> dari Strava, Garmin, atau Coros lalu unggah di sini untuk memperbarui jalur peta interaktif.</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 items-end bg-stone-50 p-4 rounded-2xl border border-stone-200">
+          <div>
+            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Pilih Kategori Rute</label>
+            <select id="gpx-category" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white font-semibold">
+              <option value="2.5k">Fun Walk 2.5 KM</option>
+              <option value="5k">5 KM Road To Trail</option>
+              <option value="10k">10 KM Road To Trail</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Pilih File GPX (.gpx)</label>
+            <input type="file" id="gpx-file-input" accept=".gpx,application/gpx+xml" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#08140f] file:text-amber-400 file:font-bold" />
+          </div>
+          <button type="button" onclick="handleGpxUpload()" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm">
+            Proses & Simpan Rute GPX
+          </button>
+        </div>
+        <p id="gpx-status" class="text-xs font-semibold text-emerald-700"></p>
+      </section>
+
+      <!-- 3. IMPORT RESULT DARI EXCEL (.CSV) ATAU GOOGLE SHEETS -->
+      <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold uppercase text-[#08140f]">3. Update Race Result (Excel CSV / Google Sheets)</h2>
+          <p class="text-xs text-stone-500 mt-1">Format kolom CSV wajib berurutan: <code class="bg-stone-100 px-1.5 py-0.5 rounded">Rank,BIB,Nama,Kategori,ChipTime,Pace,Status</code></p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Opsi A: Upload CSV dari Excel -->
+          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-3">
+            <h3 class="font-bold text-sm text-[#08140f]">Opsi A: Upload File CSV dari Excel</h3>
+            <input type="file" id="csv-file-input" accept=".csv,text/csv" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-[#08140f] file:font-bold" />
+            <div class="flex gap-2">
+              <button type="button" onclick="handleCsvUpload()" class="px-4 py-2 rounded-xl bg-[#08140f] text-white font-bold text-xs">
+                Import CSV ke Result
+              </button>
+              <button type="button" onclick="downloadSampleCsv()" class="px-3 py-2 rounded-xl border border-stone-300 text-stone-700 font-bold text-xs hover:bg-white">
+                Unduh Template CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Opsi B: Tautan Google Sheets Published CSV -->
+          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-3">
+            <h3 class="font-bold text-sm text-[#08140f]">Opsi B: Link Live Google Sheets (CSV)</h3>
+            <input type="url" id="cfg-gsheet-url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+            <p class="text-[11px] text-stone-500">Di Google Sheets: klik <strong>File → Share → Publish to web → pilih CSV</strong>, lalu tempel link-nya di atas agar Result sinkron otomatis.</p>
+          </div>
+        </div>
+
+        <p id="result-admin-count" class="text-xs font-bold text-emerald-700"></p>
+      </section>
+
+      <!-- 4. KELOLA GALERY -->
+      <section class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold uppercase text-[#08140f]">4. Kelola Galery KebukuRUN</h2>
+            <p class="text-xs text-stone-500">Upload foto dokumentasi ke folder <code class="bg-stone-100 px-1 rounded">assets/gallery/</code> di GitHub, lalu masukkan path fotonya (misal: <code class="bg-stone-100 px-1 rounded">assets/gallery/start-5k.jpg</code>).</p>
+          </div>
+          <button type="button" onclick="addGalleryRow()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-bold text-xs">
+            + Tambah Item Galery
+          </button>
+        </div>
+
+        <div id="admin-gallery-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ADMIN_PIN = 'kebukurun2027';
+    let appData = null;
+
+    // Login Handler
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value;
+      if (pin !== ADMIN_PIN) {
+        document.getElementById('login-error').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      await loadCurrentData();
+    });
+
+    async function loadCurrentData() {
+      try {
+        const res = await fetch('data/kebukurun-data.json?t=' + Date.now());
+        appData = await res.json();
+      } catch (err) {
+        appData = {
+          event: {
+            dateLabel: 'MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, PERKEBUNAN DAN SAWAH KEBUKURAN',
+            countdownTarget: '2027-08-16T05:30:00+07:00'
+          },
+          routes: { '2.5k': { coords: [] }, '5k': { coords: [] }, '10k': { coords: [] } },
+          gallery: [],
+          googleSheetCsvUrl: '',
+          results: []
+        };
+      }
+      populateForm();
+    }
+
+    function populateForm() {
+      document.getElementById('cfg-date-label').value = appData.event.dateLabel || '';
+      document.getElementById('cfg-countdown').value = appData.event.countdownTarget || '';
+      document.getElementById('cfg-gsheet-url').value = appData.googleSheetCsvUrl || '';
+      document.getElementById('result-admin-count').textContent = `Total data result tersimpan saat ini: ${appData.results.length} peserta.`;
+      renderGalleryEditor();
+    }
+
+    // Parse GPX XML menjadi array koordinat [lat, lon]
+    function handleGpxUpload() {
+      const file = document.getElementById('gpx-file-input').files[0];
+      const cat = document.getElementById('gpx-category').value;
+      if (!file) {
+        alert('Pilih file .gpx terlebih dahulu.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(e.target.result, 'text/xml');
+        const trkpts = Array.from(xml.querySelectorAll('trkpt, rtept'));
+        if (trkpts.length === 0) {
+          alert('Tidak ditemukan titik koordinat (trkpt) di dalam file GPX.');
+          return;
+        }
+        // Sampling maksimal 120 titik agar JSON tetap ringan dan cepat dimuat
+        const step = Math.max(1, Math.floor(trkpts.length / 120));
+        const coords = [];
+        for (let i = 0; i < trkpts.length; i += step) {
+          const lat = parseFloat(trkpts[i].getAttribute('lat'));
+          const lon = parseFloat(trkpts[i].getAttribute('lon'));
+          if (!isNaN(lat) && !isNaN(lon)) coords.push([lat, lon]);
+        }
+        appData.routes[cat].coords = coords;
+        document.getElementById('gpx-status').textContent = `✓ Berhasil memuat ${coords.length} titik koordinat GPS untuk kategori ${cat.toUpperCase()}!`;
+      };
+      reader.readAsText(file);
+    }
+
+    // Parse CSV Result dari Excel
+    function handleCsvUpload() {
+      const file = document.getElementById('csv-file-input').files[0];
+      if (!file) {
+        alert('Pilih file .csv hasil ekspor Excel terlebih dahulu.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const lines = e.target.result.split(/\r?\n/).filter((l) => l.trim() !== '');
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
+          if (cols.length >= 6) {
+            parsed.push({
+              rank: parseInt(cols[0], 10) || i,
+              bib: cols[1],
+              name: cols[2],
+              category: cols[3],
+              time: cols[4],
+              pace: cols[5],
+              status: cols[6] || 'FINISHER'
+            });
+          }
+        }
+        if (parsed.length === 0) {
+          alert('Format CSV kosong atau tidak sesuai urutan kolom.');
+          return;
+        }
+        appData.results = parsed;
+        document.getElementById('result-admin-count').textContent = `✓ Berhasil mengimpor ${parsed.length} peserta dari file CSV!`;
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadSampleCsv() {
+      const sample = [
+        'Rank,BIB,Nama,Kategori,ChipTime,Pace,Status',
+        '1,10K-001,Dimas Aditya,10 KM Road To Trail,00:44:18,04:25 /km,FINISHER',
+        '1,5K-008,Rizky Ramadhan,5 KM Road To Trail,00:21:34,04:18 /km,FINISHER',
+        '1,FW-003,Keluarga Hendra,Fun Walk 2.5 KM,00:22:10,08:52 /km,FINISHER'
+      ].join('\n');
+      triggerDownload(sample, 'template-result-kebukurun.csv', 'text/csv');
+    }
+
+    // Editor Galery
+    function renderGalleryEditor() {
+      const container = document.getElementById('admin-gallery-list');
+      container.innerHTML = appData.gallery
+        .map(
+          (item, idx) => `
+          <div class="grid sm:grid-cols-12 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200 items-center">
+            <select onchange="appData.gallery[${idx}].category = this.value" class="sm:col-span-2 px-2.5 py-2 rounded-lg border border-stone-300 text-xs bg-white font-bold">
+              <option value="road" ${item.category === 'road' ? 'selected' : ''}>road</option>
+              <option value="trail" ${item.category === 'trail' ? 'selected' : ''}>trail</option>
+              <option value="gear" ${item.category === 'gear' ? 'selected' : ''}>gear</option>
+            </select>
+            <input type="text" value="${item.tag}" onchange="appData.gallery[${idx}].tag = this.value" placeholder="Label Kategori" class="sm:col-span-2 px-2.5 py-2 rounded-lg border border-stone-300 text-xs" />
+            <input type="text" value="${item.title}" onchange="appData.gallery[${idx}].title = this.value" placeholder="Judul Foto" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-stone-300 text-xs font-semibold" />
+            <input type="text" value="${item.imageUrl || ''}" onchange="appData.gallery[${idx}].imageUrl = this.value" placeholder="assets/gallery/foto.jpg" class="sm:col-span-4 px-2.5 py-2 rounded-lg border border-stone-300 text-xs font-mono" />
+            <button type="button" onclick="removeGalleryRow(${idx})" class="sm:col-span-1 py-2 rounded-lg bg-red-100 text-red-700 font-bold text-xs hover:bg-red-200">Hapus</button>
+          </div>`
+        )
+        .join('');
+    }
+
+    function addGalleryRow() {
+      appData.gallery.push({
+        category: 'trail',
+        tag: '5 KM Road To Trail',
+        title: 'Dokumentasi Baru',
+        desc: 'Deskripsi momen KebukuRUN.',
+        imageUrl: 'assets/gallery/foto-baru.jpg'
+      });
+      renderGalleryEditor();
+    }
+
+    function removeGalleryRow(idx) {
+      appData.gallery.splice(idx, 1);
+      renderGalleryEditor();
+    }
+
+    // Export JSON final untuk di-upload ke GitHub
+    function downloadJsonFile() {
+      appData.event.dateLabel = document.getElementById('cfg-date-label').value;
+      appData.event.countdownTarget = document.getElementById('cfg-countdown').value;
+      appData.googleSheetCsvUrl = document.getElementById('cfg-gsheet-url').value.trim();
+
+      const jsonStr = JSON.stringify(appData, null, 2);
+      triggerDownload(jsonStr, 'kebukurun-data.json', 'application/json');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
