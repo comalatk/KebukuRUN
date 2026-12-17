@@ -15,7 +15,7 @@
   <!-- Google Fonts: Barlow Condensed & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -33,12 +33,6 @@
               700: '#1b4734',
               600: '#246046',
               500: '#2e7d5b',
-            },
-            ambertrail: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
             }
           }
         }
@@ -57,10 +51,16 @@
     }
 
     #route-map {
-      height: 290px;
+      height: 230px;
       width: 100%;
-      border-radius: 1rem;
+      border-radius: 0.875rem;
       z-index: 10;
+    }
+
+    @media (min-width: 768px) {
+      #route-map {
+        height: 290px;
+      }
     }
 
     @media print {
@@ -79,45 +79,45 @@
     }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased selection:bg-amber-500 selection:text-forest-950">
+<body class="bg-stone-50 text-stone-800 text-[15px] leading-relaxed antialiased selection:bg-amber-500 selection:text-forest-950">
 
   <!-- ==================== NAVBAR STICKY ==================== -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-forest-950/95 backdrop-blur-md border-b border-emerald-900/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-        <a href="#" class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-forest-950 font-display font-extrabold text-xl shadow-md">
+      <div class="flex items-center justify-between h-14 sm:h-16">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-forest-950 font-display font-extrabold text-base sm:text-lg shadow">
             KR
           </div>
-          <div>
-            <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-wider text-white uppercase leading-none">
+          <div class="leading-none">
+            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-wide text-white uppercase">
               KEBUKU<span class="text-amber-400">RUN</span>
             </span>
-            <span class="block text-[10px] font-semibold tracking-[0.22em] text-emerald-300/80 uppercase">
-              Road To Trail Series
+            <span class="block text-[9px] font-semibold tracking-[0.18em] text-emerald-300/80 uppercase mt-0.5">
+              Road To Trail
             </span>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-200">
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-stone-200">
           <a href="#tentang" class="hover:text-amber-400 transition-colors">Tentang</a>
-          <a href="#kategori" class="hover:text-amber-400 transition-colors">Kategori Lomba</a>
+          <a href="#kategori" class="hover:text-amber-400 transition-colors">Kategori</a>
           <a href="#rute" class="hover:text-amber-400 transition-colors">Rute & Peta</a>
           <a href="#jadwal" class="hover:text-amber-400 transition-colors">Jadwal</a>
           <a href="#galery" class="hover:text-amber-400 transition-colors">Galery</a>
-          <a href="#result" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <a href="#result" class="hover:text-amber-400 transition-colors flex items-center gap-1">
             <span>Result</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Live</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Live</span>
           </a>
           <a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a>
         </nav>
 
-        <div class="flex items-center gap-3">
-          <a href="#registrasi" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all">
-            <span>Daftar Sekarang</span>
+        <div class="flex items-center gap-2">
+          <a href="#registrasi" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-xs sm:text-sm px-3.5 py-2 sm:px-4 rounded-xl shadow transition-all">
+            <span>Daftar</span>
           </a>
-          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-forest-900 text-stone-200 hover:text-amber-400 border border-emerald-800/60">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-xl bg-forest-900 text-stone-200 hover:text-amber-400 border border-emerald-800/60 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -125,98 +125,98 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden bg-forest-950 border-b border-emerald-900/70 px-4 pt-2 pb-5 space-y-1.5">
-      <a href="#tentang" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Tentang Event</a>
-      <a href="#kategori" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Kategori Lomba (2.5K / 5K / 10K)</a>
-      <a href="#rute" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Rute & Peta</a>
-      <a href="#jadwal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Jadwal & Rundown</a>
-      <a href="#galery" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Galery</a>
-      <a href="#result" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Result Peserta</a>
-      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">FAQ & Regulasi</a>
-      <a href="#registrasi" class="mobile-nav-link block text-center mt-3 bg-amber-500 text-forest-950 font-bold py-3 rounded-xl">Daftar Sekarang</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-950 border-b border-emerald-900/70 px-4 pt-2 pb-4 space-y-1 text-sm">
+      <a href="#tentang" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Tentang Event</a>
+      <a href="#kategori" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Kategori Lomba (2.5K / 5K / 10K)</a>
+      <a href="#rute" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Rute & Peta GPX</a>
+      <a href="#jadwal" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Jadwal & Rundown</a>
+      <a href="#galery" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Galery</a>
+      <a href="#result" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">Result Peserta</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-stone-200 hover:bg-forest-900 hover:text-amber-400 font-medium">FAQ</a>
+      <a href="#registrasi" class="mobile-nav-link block text-center mt-2 bg-amber-500 text-forest-950 font-bold py-2.5 rounded-xl">Daftar Sekarang</a>
     </div>
   </header>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative min-h-screen flex items-center pt-24 pb-16 topo-pattern overflow-hidden text-white">
+  <section class="relative pt-20 pb-10 sm:pt-24 sm:pb-16 topo-pattern overflow-hidden text-white">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-forest-800/90 border border-emerald-600/40 text-emerald-300 text-xs sm:text-sm font-semibold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-            <span id="hero-date-banner">MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, PERKEBUNAN DAN SAWAH KEBUKURAN</span>
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-800/90 border border-emerald-600/40 text-emerald-300 text-[11px] sm:text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+            <span id="hero-date-banner">MINGGU, 16 AGUSTUS 2027 • DESA, PERKEBUNAN & SAWAH KEBUKURAN</span>
           </div>
 
-          <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase tracking-tight leading-[0.95]">
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[1.02]">
             LANGKAH PASTI <br />
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-orange-500">
               MENEMBUS ALAM
             </span>
           </h1>
 
-          <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Rasakan sensasi transisi lintasan aspal pedesaan yang sejuk menuju jalur setapak hijau di <strong>KebukuRUN</strong>. Tersedia 3 kategori ramah pemula hingga penantang medan alam: <strong>Fun Walk 2.5 KM</strong>, <strong>5 KM Road To Trail</strong>, dan <strong>10 KM Road To Trail</strong>.
+          <p class="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0">
+            Transisi lintasan aspal pedesaan menuju jalur setapak hijau di <strong>KebukuRUN</strong>: <strong>Fun Walk 2.5 KM</strong>, <strong>5 KM Road To Trail</strong>, dan <strong>10 KM Road To Trail</strong>.
           </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-            <a href="#registrasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-forest-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transition-all">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 pt-1">
+            <a href="#registrasi" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-sm px-6 py-3 rounded-xl shadow-lg transition-all">
               <span>Amankan Slot BIB Sekarang</span>
             </a>
-            <a href="#result" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-800/80 hover:bg-forest-700 text-white border border-emerald-600/40 font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+            <a href="#result" class="inline-flex items-center justify-center gap-2 bg-forest-800/90 hover:bg-forest-700 text-white border border-emerald-600/40 font-semibold text-sm px-5 py-3 rounded-xl transition-all">
               <span>Cek Race Result</span>
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg mx-auto lg:mx-0 border-t border-emerald-800/60">
+          <div class="grid grid-cols-3 gap-2 pt-3 max-w-md mx-auto lg:mx-0 border-t border-emerald-800/60 text-center lg:text-left">
             <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-amber-400">3 KATEGORI</p>
-              <p class="text-xs text-stone-400">2.5K • 5K • 10K</p>
+              <p class="font-display text-xl sm:text-2xl font-bold text-amber-400">3 KATEGORI</p>
+              <p class="text-[11px] text-stone-400">2.5K • 5K • 10K</p>
             </div>
             <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-white">+10 MDPL</p>
-              <p class="text-xs text-stone-400">Elevasi Maksimal</p>
+              <p class="font-display text-xl sm:text-2xl font-bold text-white">+10 MDPL</p>
+              <p class="text-[11px] text-stone-400">Elevasi Maks</p>
             </div>
             <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">1.500 SLOT</p>
-              <p class="text-xs text-stone-400">Kuota Terbatas</p>
+              <p class="font-display text-xl sm:text-2xl font-bold text-emerald-400">1.500 SLOT</p>
+              <p class="text-[11px] text-stone-400">Kuota Terbatas</p>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="bg-forest-900/90 backdrop-blur-md border border-emerald-700/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-emerald-800/70 pb-4 mb-6">
+          <div class="bg-forest-900/90 backdrop-blur-md border border-emerald-700/50 rounded-2xl p-4 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3 mb-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Hitung Mundur Flag-Off</span>
-                <h2 id="hero-event-title" class="font-display text-2xl font-bold uppercase text-white mt-0.5">KebukuRUN 2027</h2>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Hitung Mundur Flag-Off</span>
+                <h2 id="hero-event-title" class="font-display text-xl sm:text-2xl font-bold uppercase text-white">KebukuRUN 2027</h2>
               </div>
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-                Pendaftaran Dibuka
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">
+                Dibuka
               </span>
             </div>
 
-            <div class="grid grid-cols-4 gap-2.5 sm:gap-3 text-center mb-6">
-              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-2xl p-3">
-                <span id="cd-days" class="font-display text-3xl sm:text-4xl font-extrabold text-amber-400 block">00</span>
-                <span class="text-[11px] uppercase tracking-wider text-stone-400">Hari</span>
+            <div class="grid grid-cols-4 gap-2 text-center mb-4">
+              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-xl p-2 sm:p-3">
+                <span id="cd-days" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-400 block leading-none">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Hari</span>
               </div>
-              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-2xl p-3">
-                <span id="cd-hours" class="font-display text-3xl sm:text-4xl font-extrabold text-white block">00</span>
-                <span class="text-[11px] uppercase tracking-wider text-stone-400">Jam</span>
+              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-xl p-2 sm:p-3">
+                <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold text-white block leading-none">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Jam</span>
               </div>
-              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-2xl p-3">
-                <span id="cd-minutes" class="font-display text-3xl sm:text-4xl font-extrabold text-white block">00</span>
-                <span class="text-[11px] uppercase tracking-wider text-stone-400">Menit</span>
+              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-xl p-2 sm:p-3">
+                <span id="cd-minutes" class="font-display text-2xl sm:text-3xl font-extrabold text-white block leading-none">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Menit</span>
               </div>
-              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-2xl p-3">
-                <span id="cd-seconds" class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 block">00</span>
-                <span class="text-[11px] uppercase tracking-wider text-stone-400">Detik</span>
+              <div class="bg-forest-950/90 border border-emerald-800/70 rounded-xl p-2 sm:p-3">
+                <span id="cd-seconds" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400 block leading-none">00</span>
+                <span class="text-[10px] uppercase tracking-wider text-stone-400 mt-1 block">Detik</span>
               </div>
             </div>
 
-            <div class="space-y-2 text-xs text-stone-300 bg-forest-950/60 rounded-2xl p-4 border border-emerald-900/70">
+            <div class="text-xs text-stone-300 bg-forest-950/60 rounded-xl p-3 border border-emerald-900/70 space-y-0.5">
               <p class="font-semibold text-white">Basecamp KebukuRUNNERS • Desa Kebukuran</p>
-              <p class="text-stone-400">Termasuk Jersey Eksklusif, Medali Finisher, BIB, Asuransi & Refreshment</p>
+              <p class="text-stone-400 text-[11px]">Jersey, Medali Finisher, BIB, Asuransi & Refreshment</p>
             </div>
           </div>
         </div>
@@ -225,33 +225,33 @@
   </section>
 
   <!-- ==================== TENTANG EVENT ==================== -->
-  <section id="tentang" class="py-16 sm:py-24 bg-stone-50 topo-light">
+  <section id="tentang" class="py-10 sm:py-16 bg-stone-50 topo-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 space-y-5">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-forest-800 text-xs font-extrabold uppercase tracking-wider">Konsep Road To Trail</span>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950 leading-tight">
-            Jembatan Sempurna Dari Aspal Kota Menuju Jalur Alam
+      <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-forest-800 text-[11px] font-bold uppercase tracking-wider">Konsep Road To Trail</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950 leading-tight">
+            Jembatan Dari Aspal Desa Menuju Jalur Alam
           </h2>
-          <p class="text-stone-600 leading-relaxed">
-            <strong>KebukuRUN</strong> memadukan lintasan aspal pedesaan, jalur setapak perkebunan, dan persawahan yang menyegarkan untuk semua tingkat kebugaran.
+          <p class="text-sm sm:text-base text-stone-600">
+            <strong>KebukuRUN</strong> memadukan jalan aspal desa, jalur setapak perkebunan, dan persawahan yang nyaman untuk keluarga, pelari pemula, maupun penantang jarak 10 KM.
           </p>
         </div>
 
         <div class="lg:col-span-6">
-          <div class="bg-forest-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
-            <h3 class="font-display text-2xl font-bold uppercase text-amber-400">Karakteristik Lintasan</h3>
+          <div class="bg-forest-950 text-white rounded-2xl p-4 sm:p-6 shadow-lg space-y-3.5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-amber-400">Karakteristik Lintasan</h3>
             <div>
-              <div class="flex justify-between text-sm font-semibold mb-1"><span>Aspal Pedesaan</span><span class="text-amber-400">50%</span></div>
-              <div class="w-full h-3 bg-forest-800 rounded-full overflow-hidden"><div class="bg-amber-500 h-full" style="width: 50%"></div></div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1"><span>Aspal Pedesaan</span><span class="text-amber-400">50%</span></div>
+              <div class="w-full h-2.5 bg-forest-800 rounded-full overflow-hidden"><div class="bg-amber-500 h-full" style="width: 50%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between text-sm font-semibold mb-1"><span>Jalur Setapak Kebun & Sawah</span><span class="text-emerald-400">35%</span></div>
-              <div class="w-full h-3 bg-forest-800 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full" style="width: 35%"></div></div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1"><span>Jalur Setapak Kebun & Sawah</span><span class="text-emerald-400">35%</span></div>
+              <div class="w-full h-2.5 bg-forest-800 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full" style="width: 35%"></div></div>
             </div>
             <div>
-              <div class="flex justify-between text-sm font-semibold mb-1"><span>Makadam & Tanah Padat</span><span class="text-sky-400">15%</span></div>
-              <div class="w-full h-3 bg-forest-800 rounded-full overflow-hidden"><div class="bg-sky-400 h-full" style="width: 15%"></div></div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1"><span>Makadam & Tanah Padat</span><span class="text-sky-400">15%</span></div>
+              <div class="w-full h-2.5 bg-forest-800 rounded-full overflow-hidden"><div class="bg-sky-400 h-full" style="width: 15%"></div></div>
             </div>
           </div>
         </div>
@@ -260,115 +260,112 @@
   </section>
 
   <!-- ==================== KATEGORI LOMBA ==================== -->
-  <section id="kategori" class="py-16 sm:py-24 bg-stone-100 border-y border-stone-200">
+  <section id="kategori" class="py-10 sm:py-16 bg-stone-100 border-y border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-3">Pilihan Jarak & Tantangan</span>
-        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">3 Kategori Resmi KebukuRUN</h2>
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-2">Pilihan Jarak</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">3 Kategori Resmi KebukuRUN</h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+      <div class="grid md:grid-cols-3 gap-5 sm:gap-7 items-stretch">
         <!-- 1. FUN WALK 2.5 KM -->
-        <div class="bg-white rounded-3xl border border-stone-200 shadow-lg flex flex-col overflow-hidden">
-          <div class="bg-gradient-to-br from-emerald-700 to-forest-900 p-6 text-white">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-bold uppercase">Santai & Keluarga</span>
-              <span class="font-display text-3xl font-extrabold text-amber-400">2.5 KM</span>
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-md flex flex-col overflow-hidden">
+          <div class="bg-gradient-to-br from-emerald-700 to-forest-900 p-4 sm:p-5 text-white">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-200 text-[10px] font-bold uppercase">Keluarga & Santai</span>
+              <span class="font-display text-2xl font-extrabold text-amber-400">2.5 KM</span>
             </div>
-            <h3 class="font-display text-3xl font-extrabold uppercase">Fun Walk 2.5 KM</h3>
-            <p class="text-emerald-100/80 text-sm mt-1">Jalan santai keliling Dusun Kebukuran dan bersapa dengan warga lokal.</p>
+            <h3 class="font-display text-2xl font-extrabold uppercase">Fun Walk 2.5 KM</h3>
+            <p class="text-emerald-100/80 text-xs sm:text-sm mt-1">Jalan santai keliling Dusun Kebukuran.</p>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
-            <div class="grid grid-cols-3 gap-2 bg-stone-50 p-3 rounded-2xl border border-stone-200/80 text-center">
-              <div><span class="block text-[11px] text-stone-400 uppercase font-semibold">Elevasi</span><span class="font-display text-lg font-bold text-forest-900">~6 m</span></div>
-              <div class="border-x border-stone-200"><span class="block text-[11px] text-stone-400 uppercase font-semibold">COT</span><span class="font-display text-lg font-bold text-forest-900">1 Jam</span></div>
-              <div><span class="block text-[11px] text-stone-400 uppercase font-semibold">Start</span><span class="font-display text-lg font-bold text-forest-900">06.45</span></div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="grid grid-cols-3 gap-1.5 bg-stone-50 p-2.5 rounded-xl border border-stone-200/80 text-center">
+              <div><span class="block text-[10px] text-stone-400 uppercase font-semibold">Elevasi</span><span class="font-display text-base font-bold text-forest-900">~6 m</span></div>
+              <div class="border-x border-stone-200"><span class="block text-[10px] text-stone-400 uppercase font-semibold">COT</span><span class="font-display text-base font-bold text-forest-900">1 Jam</span></div>
+              <div><span class="block text-[10px] text-stone-400 uppercase font-semibold">Start</span><span class="font-display text-base font-bold text-forest-900">06.45</span></div>
             </div>
-            <ul class="space-y-2 text-sm text-stone-700">
+            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700">
               <li><span class="text-emerald-600 font-bold">✓</span> Jersey Resmi KebukuRUN</li>
-              <li><span class="text-emerald-600 font-bold">✓</span> Medali Finisher Eksklusif</li>
-              <li><span class="text-emerald-600 font-bold">✓</span> Nomor Dada (BIB) & Goodie Bag</li>
+              <li><span class="text-emerald-600 font-bold">✓</span> Medali Finisher & BIB</li>
               <li><span class="text-emerald-600 font-bold">✓</span> Refreshment, Makan & Asuransi</li>
             </ul>
-            <div class="pt-4 border-t border-stone-100">
-              <div class="flex items-baseline justify-between mb-4">
-                <span class="text-xs text-stone-500">Biaya Registrasi</span>
-                <span class="font-display text-3xl font-extrabold text-forest-950">Rp 125.000</span>
+            <div class="pt-3 border-t border-stone-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-xs text-stone-500">Biaya</span>
+                <span class="font-display text-2xl font-extrabold text-forest-950">Rp 125.000</span>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="selectRouteAndScroll('2.5k')" class="px-4 py-3 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
-                <button type="button" onclick="selectCategoryForReg('Fun Walk 2.5 KM')" class="px-4 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm cursor-pointer">Pilih Kategori</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectRouteAndScroll('2.5k')" class="px-3 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-xs sm:text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
+                <button type="button" onclick="selectCategoryForReg('Fun Walk 2.5 KM')" class="px-3 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs sm:text-sm cursor-pointer">Pilih Kategori</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 2. 5 KM ROAD TO TRAIL -->
-        <div class="bg-white rounded-3xl border-2 border-amber-500 shadow-2xl flex flex-col overflow-hidden md:-translate-y-2">
-          <div class="bg-amber-500 text-forest-950 text-center text-xs font-extrabold uppercase tracking-widest py-1.5">★ Kategori Paling Diminati</div>
-          <div class="bg-gradient-to-br from-forest-900 to-forest-950 p-6 text-white">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase border border-amber-400/30">Transisi Pemula Trail</span>
-              <span class="font-display text-3xl font-extrabold text-amber-400">5 KM</span>
+        <div class="bg-white rounded-2xl border-2 border-amber-500 shadow-lg flex flex-col overflow-hidden">
+          <div class="bg-amber-500 text-forest-950 text-center text-[10px] font-extrabold uppercase tracking-wider py-1">★ Favorit Pemula Trail</div>
+          <div class="bg-gradient-to-br from-forest-900 to-forest-950 p-4 sm:p-5 text-white">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase border border-amber-400/30">Road To Trail</span>
+              <span class="font-display text-2xl font-extrabold text-amber-400">5 KM</span>
             </div>
-            <h3 class="font-display text-3xl font-extrabold uppercase">5 KM Road To Trail</h3>
-            <p class="text-stone-300 text-sm mt-1">Kombinasi aspal pedesaan dan jalur setapak perkebunan.</p>
+            <h3 class="font-display text-2xl font-extrabold uppercase">5 KM Road To Trail</h3>
+            <p class="text-stone-300 text-xs sm:text-sm mt-1">Aspal desa menuju jalur setapak kebun.</p>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
-            <div class="grid grid-cols-3 gap-2 bg-amber-50/70 p-3 rounded-2xl border border-amber-200/80 text-center">
-              <div><span class="block text-[11px] text-stone-500 uppercase font-semibold">Elevasi</span><span class="font-display text-lg font-bold text-forest-950">~9 m</span></div>
-              <div class="border-x border-amber-200"><span class="block text-[11px] text-stone-500 uppercase font-semibold">COT</span><span class="font-display text-lg font-bold text-forest-950">1.5 Jam</span></div>
-              <div><span class="block text-[11px] text-stone-500 uppercase font-semibold">Start</span><span class="font-display text-lg font-bold text-forest-950">06.15</span></div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="grid grid-cols-3 gap-1.5 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 text-center">
+              <div><span class="block text-[10px] text-stone-500 uppercase font-semibold">Elevasi</span><span class="font-display text-base font-bold text-forest-950">~9 m</span></div>
+              <div class="border-x border-amber-200"><span class="block text-[10px] text-stone-500 uppercase font-semibold">COT</span><span class="font-display text-base font-bold text-forest-950">1.5 Jam</span></div>
+              <div><span class="block text-[10px] text-stone-500 uppercase font-semibold">Start</span><span class="font-display text-base font-bold text-forest-950">06.15</span></div>
             </div>
-            <ul class="space-y-2 text-sm text-stone-700">
-              <li><span class="text-amber-600 font-bold">✓</span> Jersey Race Dry-Fit KebukuRUN</li>
-              <li><span class="text-amber-600 font-bold">✓</span> Medali Finisher Logam 3D</li>
-              <li><span class="text-amber-600 font-bold">✓</span> BIB Timing Chip & Goodie Bag</li>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700">
+              <li><span class="text-amber-600 font-bold">✓</span> Jersey Dry-Fit KebukuRUN</li>
+              <li><span class="text-amber-600 font-bold">✓</span> Medali Finisher & BIB</li>
               <li><span class="text-amber-600 font-bold">✓</span> Refreshment, Makan & Asuransi</li>
             </ul>
-            <div class="pt-4 border-t border-stone-100">
-              <div class="flex items-baseline justify-between mb-4">
-                <span class="text-xs text-stone-500">Biaya Registrasi</span>
-                <span class="font-display text-3xl font-extrabold text-forest-950">Rp 185.000</span>
+            <div class="pt-3 border-t border-stone-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-xs text-stone-500">Biaya</span>
+                <span class="font-display text-2xl font-extrabold text-forest-950">Rp 185.000</span>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="selectRouteAndScroll('5k')" class="px-4 py-3 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
-                <button type="button" onclick="selectCategoryForReg('5 KM Road To Trail')" class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-extrabold text-sm cursor-pointer">Pilih Kategori</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectRouteAndScroll('5k')" class="px-3 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-xs sm:text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
+                <button type="button" onclick="selectCategoryForReg('5 KM Road To Trail')" class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-xs sm:text-sm cursor-pointer">Pilih Kategori</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 3. 10 KM ROAD TO TRAIL -->
-        <div class="bg-white rounded-3xl border border-stone-200 shadow-lg flex flex-col overflow-hidden">
-          <div class="bg-gradient-to-br from-stone-800 to-forest-950 p-6 text-white">
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold uppercase border border-orange-400/30">Tantangan Elevasi</span>
-              <span class="font-display text-3xl font-extrabold text-amber-400">10 KM</span>
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-md flex flex-col overflow-hidden">
+          <div class="bg-gradient-to-br from-stone-800 to-forest-950 p-4 sm:p-5 text-white">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase border border-orange-400/30">Jarak Jauh</span>
+              <span class="font-display text-2xl font-extrabold text-amber-400">10 KM</span>
             </div>
-            <h3 class="font-display text-3xl font-extrabold uppercase">10 KM Road To Trail</h3>
-            <p class="text-stone-300 text-sm mt-1">Lintasan aspal desa, perkebunan & persawahan trail alam.</p>
+            <h3 class="font-display text-2xl font-extrabold uppercase">10 KM Road To Trail</h3>
+            <p class="text-stone-300 text-xs sm:text-sm mt-1">Aspal desa, perkebunan & persawahan.</p>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
-            <div class="grid grid-cols-3 gap-2 bg-stone-50 p-3 rounded-2xl border border-stone-200/80 text-center">
-              <div><span class="block text-[11px] text-stone-400 uppercase font-semibold">Elevasi</span><span class="font-display text-lg font-bold text-forest-900">~10 m</span></div>
-              <div class="border-x border-stone-200"><span class="block text-[11px] text-stone-400 uppercase font-semibold">COT</span><span class="font-display text-lg font-bold text-forest-900">2.5 Jam</span></div>
-              <div><span class="block text-[11px] text-stone-400 uppercase font-semibold">Start</span><span class="font-display text-lg font-bold text-forest-900">05.30</span></div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="grid grid-cols-3 gap-1.5 bg-stone-50 p-2.5 rounded-xl border border-stone-200/80 text-center">
+              <div><span class="block text-[10px] text-stone-400 uppercase font-semibold">Elevasi</span><span class="font-display text-base font-bold text-forest-900">~10 m</span></div>
+              <div class="border-x border-stone-200"><span class="block text-[10px] text-stone-400 uppercase font-semibold">COT</span><span class="font-display text-base font-bold text-forest-900">2.5 Jam</span></div>
+              <div><span class="block text-[10px] text-stone-400 uppercase font-semibold">Start</span><span class="font-display text-base font-bold text-forest-900">05.30</span></div>
             </div>
-            <ul class="space-y-2 text-sm text-stone-700">
-              <li><span class="text-emerald-600 font-bold">✓</span> Jersey Race Pro KebukuRUN</li>
-              <li><span class="text-emerald-600 font-bold">✓</span> Medali Finisher 10K & E-Sertifikat</li>
-              <li><span class="text-emerald-600 font-bold">✓</span> BIB Timing Chip & Goodie Bag</li>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700">
+              <li><span class="text-emerald-600 font-bold">✓</span> Jersey Race KebukuRUN</li>
+              <li><span class="text-emerald-600 font-bold">✓</span> Medali Finisher, BIB & E-Sertifikat</li>
               <li><span class="text-emerald-600 font-bold">✓</span> Refreshment, Makan & Asuransi</li>
             </ul>
-            <div class="pt-4 border-t border-stone-100">
-              <div class="flex items-baseline justify-between mb-4">
-                <span class="text-xs text-stone-500">Biaya Registrasi</span>
-                <span class="font-display text-3xl font-extrabold text-forest-950">Rp 250.000</span>
+            <div class="pt-3 border-t border-stone-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-xs text-stone-500">Biaya</span>
+                <span class="font-display text-2xl font-extrabold text-forest-950">Rp 250.000</span>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="selectRouteAndScroll('10k')" class="px-4 py-3 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
-                <button type="button" onclick="selectCategoryForReg('10 KM Road To Trail')" class="px-4 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm cursor-pointer">Pilih Kategori</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="selectRouteAndScroll('10k')" class="px-3 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-xs sm:text-sm hover:border-forest-700 cursor-pointer">Lihat Peta</button>
+                <button type="button" onclick="selectCategoryForReg('10 KM Road To Trail')" class="px-3 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-xs sm:text-sm cursor-pointer">Pilih Kategori</button>
               </div>
             </div>
           </div>
@@ -378,64 +375,61 @@
   </section>
 
   <!-- ==================== RUTE & PETA INTERAKTIF GPX ==================== -->
-  <section id="rute" class="py-16 sm:py-24 bg-stone-50 topo-light">
+  <section id="rute" class="py-10 sm:py-16 bg-stone-50 topo-light scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div>
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-forest-800 text-xs font-extrabold uppercase tracking-wider mb-3">Peta GPX & Informasi Rute</span>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">Rute & Peta Lintasan</h2>
-          <p class="text-stone-600 mt-2 max-w-2xl">
-            Klik salah satu dari 3 kategori di bawah untuk melihat jalur peta GPX dan ringkasan kategorinya.
-          </p>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-forest-800 text-[11px] font-bold uppercase tracking-wider mb-1.5">Peta GPX</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">Rute & Peta Lintasan</h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">Pilih kategori di bawah untuk melihat jalur GPX dan detailnya.</p>
         </div>
 
-        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-stone-200/80 border border-stone-300 self-start gap-1">
-          <button type="button" id="route-tab-2.5k" onclick="switchRouteTab('2.5k')" class="route-tab px-4 py-2.5 rounded-xl text-sm font-bold text-stone-700 cursor-pointer">2.5 KM Fun Walk</button>
-          <button type="button" id="route-tab-5k" onclick="switchRouteTab('5k')" class="route-tab px-4 py-2.5 rounded-xl text-sm font-extrabold bg-forest-900 text-amber-400 shadow cursor-pointer">5 KM Road To Trail</button>
-          <button type="button" id="route-tab-10k" onclick="switchRouteTab('10k')" class="route-tab px-4 py-2.5 rounded-xl text-sm font-bold text-stone-700 cursor-pointer">10 KM Road To Trail</button>
+        <div class="grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-stone-200/90 border border-stone-300 gap-1">
+          <button type="button" id="route-tab-2.5k" onclick="switchRouteTab('2.5k')" class="route-tab px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-bold text-stone-700 cursor-pointer">2.5 KM</button>
+          <button type="button" id="route-tab-5k" onclick="switchRouteTab('5k')" class="route-tab px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-extrabold bg-forest-900 text-amber-400 shadow cursor-pointer">5 KM</button>
+          <button type="button" id="route-tab-10k" onclick="switchRouteTab('10k')" class="route-tab px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-bold text-stone-700 cursor-pointer">10 KM</button>
         </div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-8 bg-forest-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+      <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <div class="lg:col-span-8 bg-forest-950 text-white rounded-2xl p-4 sm:p-6 shadow-lg space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 id="route-title" class="font-display text-2xl sm:text-3xl font-bold uppercase text-amber-400">5 KM Road To Trail</h3>
-              <p id="route-subtitle" class="text-xs sm:text-sm text-stone-300">Start Basecamp → Jalan Aspal Desa → Jalur Kebun & Setapak → Finish</p>
+              <h3 id="route-title" class="font-display text-xl sm:text-2xl font-bold uppercase text-amber-400">5 KM Road To Trail</h3>
+              <p id="route-subtitle" class="text-xs text-stone-300">Start Basecamp → Aspal Desa → Kebun & Setapak → Finish</p>
             </div>
-            <span id="route-points-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">GPX Ready</span>
+            <span id="route-points-badge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">GPX Ready</span>
           </div>
-
           <div id="route-map" class="border border-emerald-800/70"></div>
         </div>
 
-        <div class="lg:col-span-4 bg-white rounded-3xl border border-stone-200 p-6 sm:p-7 shadow-lg flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase">Ringkasan Rute</span>
-            <h3 id="route-card-heading" class="font-display text-2xl font-extrabold uppercase text-forest-950">5 KM Road To Trail</h3>
-            <p id="route-card-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 shadow-md flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase">Ringkasan Rute</span>
+            <h3 id="route-card-heading" class="font-display text-xl sm:text-2xl font-extrabold uppercase text-forest-950">5 KM Road To Trail</h3>
+            <p id="route-card-desc" class="text-xs sm:text-sm text-stone-600"></p>
 
-            <div class="space-y-2.5 pt-2 text-sm">
-              <div class="flex justify-between py-2 border-b border-stone-100">
-                <span class="text-stone-500">Komposisi Medan</span>
+            <div class="space-y-1.5 pt-1 text-xs sm:text-sm">
+              <div class="flex justify-between py-1.5 border-b border-stone-100">
+                <span class="text-stone-500">Medan</span>
                 <span id="route-split" class="font-bold text-forest-950">55% Road • 45% Trail</span>
               </div>
-              <div class="flex justify-between py-2 border-b border-stone-100">
+              <div class="flex justify-between py-1.5 border-b border-stone-100">
                 <span class="text-stone-500">Elevasi</span>
                 <span id="route-elev" class="font-bold text-amber-600">~9 m</span>
               </div>
-              <div class="flex justify-between py-2 border-b border-stone-100">
+              <div class="flex justify-between py-1.5 border-b border-stone-100">
                 <span class="text-stone-500">Cut-Off Time</span>
                 <span id="route-cot" class="font-bold text-forest-950">1 Jam 30 Menit</span>
               </div>
-              <div class="flex justify-between py-2">
-                <span class="text-stone-500">Flag-Off Start</span>
+              <div class="flex justify-between py-1.5">
+                <span class="text-stone-500">Start</span>
                 <span id="route-start" class="font-bold text-emerald-700">06.15 WIB</span>
               </div>
             </div>
           </div>
 
-          <button type="button" id="route-register-btn" onclick="selectCategoryForReg('5 KM Road To Trail')" class="w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-extrabold text-sm shadow-lg cursor-pointer">
+          <button type="button" id="route-register-btn" onclick="selectCategoryForReg('5 KM Road To Trail')" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-xs sm:text-sm shadow cursor-pointer">
             Daftar Kategori Ini Sekarang
           </button>
         </div>
@@ -444,28 +438,28 @@
   </section>
 
   <!-- ==================== JADWAL & RUNDOWN ==================== -->
-  <section id="jadwal" class="py-16 sm:py-24 bg-stone-100 border-y border-stone-200">
+  <section id="jadwal" class="py-10 sm:py-16 bg-stone-100 border-y border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-forest-800 text-xs font-extrabold uppercase tracking-wider mb-3">Agenda Kegiatan</span>
-        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">Jadwal & Rundown Race Day</h2>
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-forest-800 text-[11px] font-bold uppercase tracking-wider mb-1.5">Agenda</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">Jadwal & Rundown</h2>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm">
-          <h3 class="font-display text-2xl font-extrabold uppercase text-forest-950 mb-4">Sabtu, 15 Agustus 2027 • Race Pack Collection</h3>
-          <div class="space-y-3 text-sm text-stone-600">
+      <div class="grid md:grid-cols-2 gap-5 sm:gap-6">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 shadow-sm">
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-forest-950 mb-3">Sabtu, 15 Agustus 2027 • Race Pack</h3>
+          <div class="space-y-2 text-xs sm:text-sm text-stone-600">
             <p><strong class="text-forest-950">09.00 – 16.00 WIB:</strong> Pengambilan Jersey, BIB & Goodie Bag di Basecamp KebukuRUNNERS.</p>
-            <p><strong class="text-forest-950">13.00 – 15.00 WIB:</strong> Technical Briefing & informasi jalur tiap kategori.</p>
+            <p><strong class="text-forest-950">13.00 – 15.00 WIB:</strong> Technical Briefing & informasi rute.</p>
           </div>
         </div>
 
-        <div class="bg-forest-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
-          <h3 class="font-display text-2xl font-extrabold uppercase text-amber-400 mb-4">Minggu, 16 Agustus 2027 • Flag-Off</h3>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex justify-between bg-forest-900/80 px-4 py-2.5 rounded-xl"><span>05.30 WIB • Flag-Off 10 KM Road To Trail</span><span class="text-amber-400 font-bold">COT 2.5 Jam</span></div>
-            <div class="flex justify-between bg-forest-900/80 px-4 py-2.5 rounded-xl"><span>06.15 WIB • Flag-Off 5 KM Road To Trail</span><span class="text-emerald-400 font-bold">COT 1.5 Jam</span></div>
-            <div class="flex justify-between bg-forest-900/80 px-4 py-2.5 rounded-xl"><span>06.45 WIB • Flag-Off Fun Walk 2.5 KM</span><span class="text-stone-300 font-bold">COT 1 Jam</span></div>
+        <div class="bg-forest-950 text-white rounded-2xl p-4 sm:p-6 shadow-lg">
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-amber-400 mb-3">Minggu, 16 Agustus 2027 • Flag-Off</h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between items-center bg-forest-900/80 px-3.5 py-2 rounded-xl gap-2"><span>05.30 WIB • 10 KM Trail</span><span class="text-amber-400 font-bold shrink-0">COT 2.5 Jam</span></div>
+            <div class="flex justify-between items-center bg-forest-900/80 px-3.5 py-2 rounded-xl gap-2"><span>06.15 WIB • 5 KM Trail</span><span class="text-emerald-400 font-bold shrink-0">COT 1.5 Jam</span></div>
+            <div class="flex justify-between items-center bg-forest-900/80 px-3.5 py-2 rounded-xl gap-2"><span>06.45 WIB • Fun Walk 2.5 KM</span><span class="text-stone-300 font-bold shrink-0">COT 1 Jam</span></div>
           </div>
         </div>
       </div>
@@ -473,64 +467,62 @@
   </section>
 
   <!-- ==================== GALERY ==================== -->
-  <section id="galery" class="py-16 sm:py-24 bg-stone-50 topo-light">
+  <section id="galery" class="py-10 sm:py-16 bg-stone-50 topo-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div>
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-forest-800 text-xs font-extrabold uppercase tracking-wider mb-3">Dokumentasi & Atmosfer</span>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">Galery KebukuRUN</h2>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-forest-800 text-[11px] font-bold uppercase tracking-wider mb-1.5">Dokumentasi</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">Galery KebukuRUN</h2>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-gallery-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase bg-forest-900 text-amber-400 cursor-pointer">Semua</button>
-          <button type="button" data-gallery-filter="road" onclick="filterGallery('road')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Fun Walk & Road</button>
-          <button type="button" data-gallery-filter="trail" onclick="filterGallery('trail')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Road To Trail</button>
-          <button type="button" data-gallery-filter="gear" onclick="filterGallery('gear')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Gear</button>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-gallery-filter="all" onclick="filterGallery('all')" class="gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase bg-forest-900 text-amber-400 cursor-pointer">Semua</button>
+          <button type="button" data-gallery-filter="road" onclick="filterGallery('road')" class="gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Fun Walk & Road</button>
+          <button type="button" data-gallery-filter="trail" onclick="filterGallery('trail')" class="gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Trail</button>
+          <button type="button" data-gallery-filter="gear" onclick="filterGallery('gear')" class="gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer">Gear</button>
         </div>
       </div>
 
-      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
     </div>
   </section>
 
   <!-- ==================== RACE RESULT ==================== -->
-  <section id="result" class="py-16 sm:py-24 bg-forest-950 text-white topo-pattern border-y border-emerald-900/60">
+  <section id="result" class="py-10 sm:py-16 bg-forest-950 text-white topo-pattern border-y border-emerald-900/60 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold uppercase tracking-wider mb-3">Official Timing</span>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-white">Race Result Peserta</h2>
-          <p id="result-source-note" class="text-xs text-emerald-300 mt-1">Klik kategori di bawah untuk menyaring hasil lomba peserta.</p>
-        </div>
+      <div class="mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold uppercase tracking-wider mb-1.5">Official Timing</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-white">Race Result Peserta</h2>
+        <p id="result-source-note" class="text-xs text-emerald-300 mt-1">Ketuk kategori untuk menyaring hasil peserta.</p>
       </div>
 
-      <div class="bg-forest-900/90 border border-emerald-800/70 rounded-3xl p-5 sm:p-6">
-        <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-res-cat="ALL" onclick="setResultCategory('ALL')" class="res-cat-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase bg-amber-500 text-forest-950 cursor-pointer">Semua</button>
-            <button type="button" data-res-cat="Fun Walk 2.5 KM" onclick="setResultCategory('Fun Walk 2.5 KM')" class="res-cat-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">Fun Walk 2.5 KM</button>
-            <button type="button" data-res-cat="5 KM Road To Trail" onclick="setResultCategory('5 KM Road To Trail')" class="res-cat-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">5 KM Road To Trail</button>
-            <button type="button" data-res-cat="10 KM Road To Trail" onclick="setResultCategory('10 KM Road To Trail')" class="res-cat-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">10 KM Road To Trail</button>
+      <div class="bg-forest-900/90 border border-emerald-800/70 rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-res-cat="ALL" onclick="setResultCategory('ALL')" class="res-cat-btn px-3 py-2 rounded-xl text-xs font-bold uppercase bg-amber-500 text-forest-950 cursor-pointer">Semua</button>
+            <button type="button" data-res-cat="Fun Walk 2.5 KM" onclick="setResultCategory('Fun Walk 2.5 KM')" class="res-cat-btn px-3 py-2 rounded-xl text-xs font-semibold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">2.5 KM</button>
+            <button type="button" data-res-cat="5 KM Road To Trail" onclick="setResultCategory('5 KM Road To Trail')" class="res-cat-btn px-3 py-2 rounded-xl text-xs font-semibold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">5 KM</button>
+            <button type="button" data-res-cat="10 KM Road To Trail" onclick="setResultCategory('10 KM Road To Trail')" class="res-cat-btn px-3 py-2 rounded-xl text-xs font-semibold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer">10 KM</button>
           </div>
 
-          <input type="text" id="result-search-input" oninput="renderResultsTable()" placeholder="Cari Nama atau No. BIB..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-forest-950 border border-emerald-700/70 text-sm text-white placeholder-stone-400 focus:outline-none focus:border-amber-400" />
+          <input type="text" id="result-search-input" oninput="renderResultsTable()" placeholder="Cari Nama atau No. BIB..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-forest-950 border border-emerald-700/70 text-xs sm:text-sm text-white placeholder-stone-400 focus:outline-none focus:border-amber-400" />
         </div>
 
-        <div class="overflow-x-auto mt-6 rounded-2xl border border-emerald-800/70">
-          <table class="w-full text-left border-collapse">
+        <div class="overflow-x-auto mt-4 rounded-xl border border-emerald-800/70">
+          <table class="w-full text-left border-collapse min-w-[600px]">
             <thead>
-              <tr class="bg-forest-950 text-amber-400 text-xs uppercase tracking-wider border-b border-emerald-800/70">
-                <th class="py-3.5 px-4">Rank</th>
-                <th class="py-3.5 px-4">No. BIB</th>
-                <th class="py-3.5 px-4">Nama Peserta</th>
-                <th class="py-3.5 px-4">Kategori</th>
-                <th class="py-3.5 px-4">Chip Time</th>
-                <th class="py-3.5 px-4">Pace</th>
-                <th class="py-3.5 px-4">Status</th>
-                <th class="py-3.5 px-4 text-right">Sertifikat</th>
+              <tr class="bg-forest-950 text-amber-400 text-[11px] uppercase tracking-wider border-b border-emerald-800/70">
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">BIB</th>
+                <th class="py-3 px-3">Nama</th>
+                <th class="py-3 px-3">Kategori</th>
+                <th class="py-3 px-3">Waktu</th>
+                <th class="py-3 px-3">Pace</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Sertifikat</th>
               </tr>
             </thead>
-            <tbody id="result-table-body" class="divide-y divide-emerald-900/60 text-sm"></tbody>
+            <tbody id="result-table-body" class="divide-y divide-emerald-900/60 text-xs sm:text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -538,28 +530,28 @@
   </section>
 
   <!-- ==================== FAQ ==================== -->
-  <section id="faq" class="py-16 sm:py-24 bg-stone-50 topo-light">
+  <section id="faq" class="py-10 sm:py-16 bg-stone-50 topo-light">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">FAQ Peserta</h2>
+      <div class="text-center mb-6 sm:mb-8">
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">FAQ Peserta</h2>
       </div>
-      <div class="space-y-3">
-        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-forest-950 cursor-pointer">
-            <span>Bagaimana cara panitia memperbarui peta rute, galery, dan result?</span>
-            <span class="faq-icon text-xl text-amber-500">+</span>
+      <div class="space-y-2.5">
+        <div class="bg-white rounded-xl border border-stone-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex justify-between items-center gap-3 font-bold text-xs sm:text-sm text-forest-950 cursor-pointer">
+            <span>Bagaimana cara memperbarui rute GPX, galery, dan result?</span>
+            <span class="faq-icon text-lg text-amber-500 shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-stone-600 border-t border-stone-100 pt-3">
-            Panitia cukup membuka <code class="bg-stone-100 px-1.5 py-0.5 rounded">admin.html</code>, mengunggah file <strong>.gpx</strong> rute atau <strong>.csv</strong> hasil lomba, mengunduh <code class="bg-stone-100 px-1.5 py-0.5 rounded">kebukurun-data.json</code>, dan mengunggahnya ke folder <code class="bg-stone-100 px-1.5 py-0.5 rounded">data/</code> di repository GitHub.
+          <div class="faq-content hidden px-4 pb-3.5 text-xs sm:text-sm text-stone-600 border-t border-stone-100 pt-2.5">
+            Buka <code class="bg-stone-100 px-1 py-0.5 rounded">admin.html</code>, unggah file <strong>.gpx</strong> atau <strong>.csv</strong>, unduh <code class="bg-stone-100 px-1 py-0.5 rounded">kebukurun-data.json</code>, lalu unggah ke folder <code class="bg-stone-100 px-1 py-0.5 rounded">data/</code> di GitHub.
           </div>
         </div>
-        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-bold text-forest-950 cursor-pointer">
-            <span>Apakah pemula bisa mengikuti 5 KM dan 10 KM Road To Trail?</span>
-            <span class="faq-icon text-xl text-amber-500">+</span>
+        <div class="bg-white rounded-xl border border-stone-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex justify-between items-center gap-3 font-bold text-xs sm:text-sm text-forest-950 cursor-pointer">
+            <span>Apakah pemula bisa ikut 5 KM dan 10 KM Road To Trail?</span>
+            <span class="faq-icon text-lg text-amber-500 shrink-0">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-stone-600 border-t border-stone-100 pt-3">
-            Bisa! Rute memadukan jalan aspal desa dan jalur setapak kebun/persawahan dengan elevasi yang ramah serta batas waktu (COT) yang nyaman.
+          <div class="faq-content hidden px-4 pb-3.5 text-xs sm:text-sm text-stone-600 border-t border-stone-100 pt-2.5">
+            Bisa. Lintasan memadukan jalan desa dan jalur setapak kebun/sawah dengan elevasi landai serta batas waktu (COT) yang nyaman.
           </div>
         </div>
       </div>
@@ -567,38 +559,38 @@
   </section>
 
   <!-- ==================== FORMULIR REGISTRASI & BIB DIGITAL ==================== -->
-  <section id="registrasi" class="py-16 sm:py-24 bg-stone-100 border-t border-stone-200 scroll-mt-24">
+  <section id="registrasi" class="py-10 sm:py-16 bg-stone-100 border-t border-stone-200 scroll-mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-2">Form Pendaftaran Peserta</span>
-        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-forest-950">Registrasi & BIB Digital</h2>
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-1.5">Pendaftaran</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-forest-950">Registrasi & BIB Digital</h2>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <form id="registration-form" class="lg:col-span-7 bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-xl space-y-5">
-          <div class="grid sm:grid-cols-2 gap-5">
+      <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <form id="registration-form" class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 shadow-md space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="reg-name" class="block text-xs font-bold uppercase text-stone-600 mb-2">Nama Lengkap *</label>
-              <input type="text" id="reg-name" required placeholder="Nama Peserta" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
+              <label for="reg-name" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Nama Lengkap *</label>
+              <input type="text" id="reg-name" required placeholder="Nama Peserta" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm" />
             </div>
             <div>
-              <label for="reg-bib-name" class="block text-xs font-bold uppercase text-stone-600 mb-2">Nama di BIB (Maks 14 Huruf) *</label>
-              <input type="text" id="reg-bib-name" maxlength="14" required placeholder="NAMA BIB" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm uppercase" />
+              <label for="reg-bib-name" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Nama di BIB (Maks 14) *</label>
+              <input type="text" id="reg-bib-name" maxlength="14" required placeholder="NAMA BIB" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm uppercase" />
             </div>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-5">
+          <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="reg-category" class="block text-xs font-bold uppercase text-stone-600 mb-2">Kategori *</label>
-              <select id="reg-category" onchange="updateRegSummary()" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm font-semibold bg-white">
+              <label for="reg-category" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Kategori *</label>
+              <select id="reg-category" onchange="updateRegSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold bg-white">
                 <option value="Fun Walk 2.5 KM">Fun Walk 2.5 KM — Rp 125.000</option>
                 <option value="5 KM Road To Trail" selected>5 KM Road To Trail — Rp 185.000</option>
                 <option value="10 KM Road To Trail">10 KM Road To Trail — Rp 250.000</option>
               </select>
             </div>
             <div>
-              <label for="reg-size" class="block text-xs font-bold uppercase text-stone-600 mb-2">Ukuran Jersey *</label>
-              <select id="reg-size" onchange="updateRegSummary()" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm font-semibold bg-white">
+              <label for="reg-size" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Ukuran Jersey *</label>
+              <select id="reg-size" onchange="updateRegSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm font-semibold bg-white">
                 <option value="S">S</option>
                 <option value="M" selected>M</option>
                 <option value="L">L</option>
@@ -607,40 +599,40 @@
             </div>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-5">
+          <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="reg-whatsapp" class="block text-xs font-bold uppercase text-stone-600 mb-2">No. WhatsApp *</label>
-              <input type="tel" id="reg-whatsapp" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
+              <label for="reg-whatsapp" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">No. WhatsApp *</label>
+              <input type="tel" id="reg-whatsapp" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm" />
             </div>
             <div>
-              <label for="reg-emergency" class="block text-xs font-bold uppercase text-stone-600 mb-2">Kontak Darurat *</label>
-              <input type="text" id="reg-emergency" required placeholder="Kontak Darurat" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
+              <label for="reg-emergency" class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Kontak Darurat *</label>
+              <input type="text" id="reg-emergency" required placeholder="Kontak Darurat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs sm:text-sm" />
             </div>
           </div>
 
-          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-extrabold text-base shadow-xl cursor-pointer">
+          <button type="submit" class="w-full py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-sm shadow cursor-pointer">
             Terbitkan BIB Digital
           </button>
         </form>
 
-        <div class="lg:col-span-5 space-y-4">
-          <div id="bib-card-printable" class="bg-forest-950 text-white rounded-3xl border-2 border-amber-500/80 shadow-2xl overflow-hidden">
-            <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 px-6 py-4 flex items-center justify-between text-forest-950">
-              <span class="font-display text-2xl font-extrabold uppercase">KEBUKURUN 2027</span>
-              <span id="bib-status-badge" class="px-3 py-1 rounded-full bg-forest-950 text-amber-400 text-[11px] font-extrabold uppercase">Pratinjau BIB</span>
+        <div class="lg:col-span-5 space-y-3">
+          <div id="bib-card-printable" class="bg-forest-950 text-white rounded-2xl border-2 border-amber-500/80 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 px-4 py-3 flex items-center justify-between text-forest-950">
+              <span class="font-display text-lg sm:text-xl font-extrabold uppercase">KEBUKURUN 2027</span>
+              <span id="bib-status-badge" class="px-2.5 py-0.5 rounded-full bg-forest-950 text-amber-400 text-[10px] font-bold uppercase">Pratinjau</span>
             </div>
-            <div class="p-6 sm:p-8 text-center topo-pattern">
-              <span id="bib-category-label" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold uppercase">5 KM Road To Trail</span>
-              <p id="bib-number-display" class="font-display text-6xl font-extrabold tracking-wider text-white my-4">5K-0127</p>
-              <div class="bg-forest-900/90 border border-emerald-800/70 rounded-2xl py-3 px-4">
-                <p id="bib-runner-name" class="font-display text-2xl font-extrabold uppercase text-amber-400">CALON PESERTA</p>
-                <p id="bib-meta-info" class="text-xs text-stone-300 mt-1">Jersey: M • Start: 06.15 WIB</p>
+            <div class="p-4 sm:p-6 text-center topo-pattern">
+              <span id="bib-category-label" class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase">5 KM Road To Trail</span>
+              <p id="bib-number-display" class="font-display text-4xl sm:text-5xl font-extrabold tracking-wider text-white my-3">5K-0127</p>
+              <div class="bg-forest-900/90 border border-emerald-800/70 rounded-xl py-2.5 px-3">
+                <p id="bib-runner-name" class="font-display text-xl sm:text-2xl font-extrabold uppercase text-amber-400">CALON PESERTA</p>
+                <p id="bib-meta-info" class="text-[11px] text-stone-300 mt-0.5">Jersey: M • Start: 06.15 WIB</p>
               </div>
             </div>
           </div>
 
           <div id="bib-actions-box" class="hidden">
-            <button type="button" onclick="window.print()" class="w-full py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-amber-400 font-extrabold text-xs uppercase cursor-pointer">
+            <button type="button" onclick="window.print()" class="w-full py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-amber-400 font-bold text-xs uppercase cursor-pointer">
               Cetak / Simpan PDF BIB Digital
             </button>
           </div>
@@ -650,8 +642,8 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-forest-950 text-stone-400 py-10 border-t border-emerald-900/60">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs gap-3">
+  <footer class="bg-forest-950 text-stone-400 py-7 border-t border-emerald-900/60">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs gap-2 text-center">
       <p>© 2027 KebukuRUN • Langkah Pasti Menembus Alam</p>
       <a href="admin.html" class="text-amber-400 hover:underline font-semibold">Panel Admin Panitia</a>
     </div>
@@ -659,13 +651,13 @@
 
   <!-- ==================== MODAL E-SERTIFIKAT ==================== -->
   <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center relative border-4 border-amber-500">
-      <button type="button" onclick="closeCertModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 font-bold cursor-pointer">✕</button>
-      <span class="text-xs font-extrabold uppercase text-amber-600">Official Finisher Certificate</span>
-      <h3 class="font-display text-3xl font-extrabold uppercase text-forest-950 mt-1">KEBUKURUN 2027</h3>
-      <p id="cert-runner-name" class="font-display text-2xl font-extrabold uppercase text-forest-800 mt-4"></p>
-      <p id="cert-runner-bib" class="text-xs font-bold text-stone-500 mt-1"></p>
-      <p id="cert-runner-time" class="font-display text-3xl font-extrabold text-amber-600 mt-3"></p>
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 text-center relative border-2 border-amber-500">
+      <button type="button" onclick="closeCertModal()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-stone-100 text-xs font-bold cursor-pointer">✕</button>
+      <span class="text-[10px] font-bold uppercase text-amber-600">Finisher Certificate</span>
+      <h3 class="font-display text-2xl font-extrabold uppercase text-forest-950 mt-0.5">KEBUKURUN 2027</h3>
+      <p id="cert-runner-name" class="font-display text-xl font-extrabold uppercase text-forest-800 mt-3"></p>
+      <p id="cert-runner-bib" class="text-xs font-semibold text-stone-500 mt-0.5"></p>
+      <p id="cert-runner-time" class="font-display text-2xl font-extrabold text-amber-600 mt-2"></p>
     </div>
   </div>
 
@@ -673,7 +665,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
-    // Mobile menu
     document.getElementById('mobile-menu-btn').addEventListener('click', function () {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
@@ -683,11 +674,10 @@
       });
     });
 
-    // Data bawaan agar semua tombol langsung berfungsi meski JSON belum di-load
     var siteData = {
       event: {
         name: 'KebukuRUN 2027',
-        dateLabel: 'MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, PERKEBUNAN DAN SAWAH KEBUKURAN',
+        dateLabel: 'MINGGU, 16 AGUSTUS 2027 • DESA, PERKEBUNAN & SAWAH KEBUKURAN',
         countdownTarget: '2027-08-16T05:30:00+07:00'
       },
       routes: {
@@ -703,7 +693,7 @@
         },
         '5k': {
           title: '5 KM Road To Trail',
-          subtitle: 'Start Basecamp → Jalan Aspal Desa → Jalur Kebun & Setapak → Finish',
+          subtitle: 'Start Basecamp → Aspal Desa → Jalur Kebun & Setapak → Finish',
           desc: 'Transisi mulus dari jalan aspal desa menuju jalur setapak perkebunan yang asri.',
           split: '55% Road • 45% Trail',
           elev: '~9 m',
@@ -723,7 +713,7 @@
         }
       },
       gallery: [
-        { category: 'road', tag: 'Fun Walk 2.5 KM', title: 'Pagi Sejuk Desa Kebukuran', desc: 'Suasana start pagi yang ramah keluarga dan warga lokal.', imageUrl: '' },
+        { category: 'road', tag: 'Fun Walk 2.5 KM', title: 'Pagi Sejuk Desa Kebukuran', desc: 'Suasana start pagi yang ramah keluarga.', imageUrl: '' },
         { category: 'trail', tag: '5 KM Road To Trail', title: 'Jalur Kebun & Pematang Hijau', desc: 'Transisi mulus aspal ke jalur kebun.', imageUrl: '' },
         { category: 'trail', tag: '10 KM Road To Trail', title: 'Panorama Persawahan & Makadam', desc: 'Tantangan 10 KM melintasi kebun dan sawah.', imageUrl: '' }
       ],
@@ -752,9 +742,7 @@
           attribution: '&copy; OpenStreetMap'
         }).addTo(mapInstance);
         drawRouteOnMap(currentRouteKey);
-      } catch (e) {
-        // Abaikan jika tile peta belum termuat
-      }
+      } catch (e) {}
     }
 
     function drawRouteOnMap(key) {
@@ -765,9 +753,9 @@
           mapInstance.removeLayer(routePolyline);
         }
         var coords = (r.coords && r.coords.length > 1) ? r.coords : [[-6.8912, 109.5385], [-6.888, 109.542]];
-        routePolyline = L.polyline(coords, { color: '#f59e0b', weight: 5, opacity: 0.95 }).addTo(mapInstance);
-        mapInstance.fitBounds(routePolyline.getBounds(), { padding: [20, 20] });
-        document.getElementById('route-points-badge').textContent = coords.length + ' Titik Koordinat';
+        routePolyline = L.polyline(coords, { color: '#f59e0b', weight: 4, opacity: 0.95 }).addTo(mapInstance);
+        mapInstance.fitBounds(routePolyline.getBounds(), { padding: [18, 18] });
+        document.getElementById('route-points-badge').textContent = coords.length + ' Titik GPX';
       } catch (e) {}
     }
 
@@ -777,11 +765,11 @@
       if (!r) return;
 
       document.querySelectorAll('.route-tab').forEach(function (btn) {
-        btn.className = 'route-tab px-4 py-2.5 rounded-xl text-sm font-bold text-stone-700 cursor-pointer';
+        btn.className = 'route-tab px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-bold text-stone-700 cursor-pointer';
       });
       var activeBtn = document.getElementById('route-tab-' + key);
       if (activeBtn) {
-        activeBtn.className = 'route-tab px-4 py-2.5 rounded-xl text-sm font-extrabold bg-forest-900 text-amber-400 shadow cursor-pointer';
+        activeBtn.className = 'route-tab px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-extrabold bg-forest-900 text-amber-400 shadow cursor-pointer';
       }
 
       document.getElementById('route-title').textContent = r.title;
@@ -815,7 +803,7 @@
       }
       var nameInput = document.getElementById('reg-name');
       if (nameInput) {
-        setTimeout(function () { nameInput.focus(); }, 450);
+        setTimeout(function () { nameInput.focus(); }, 400);
       }
     }
 
@@ -828,12 +816,12 @@
 
       grid.innerHTML = items.map(function (item) {
         var visualBox = item.imageUrl
-          ? '<div class="h-52 bg-stone-900 overflow-hidden"><img src="' + item.imageUrl + '" alt="' + item.title + '" class="w-full h-full object-cover" /></div>'
-          : '<div class="h-52 bg-gradient-to-br from-forest-800 via-forest-950 to-amber-900 p-6 flex flex-col justify-between"><span class="self-start px-3 py-1 rounded-full bg-white/15 text-amber-300 text-[11px] font-bold uppercase">' + item.tag + '</span><p class="font-display text-3xl font-extrabold uppercase text-white">' + item.title + '</p></div>';
+          ? '<div class="h-44 sm:h-48 bg-stone-900 overflow-hidden"><img src="' + item.imageUrl + '" alt="' + item.title + '" class="w-full h-full object-cover" /></div>'
+          : '<div class="h-40 sm:h-44 bg-gradient-to-br from-forest-800 via-forest-950 to-amber-900 p-4 flex flex-col justify-between"><span class="self-start px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[10px] font-bold uppercase">' + item.tag + '</span><p class="font-display text-2xl font-extrabold uppercase text-white">' + item.title + '</p></div>';
 
-        return '<div class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">' +
+        return '<div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">' +
           visualBox +
-          '<div class="p-5"><span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">' + item.tag + '</span><p class="text-base font-bold text-forest-950 mt-0.5">' + item.title + '</p><p class="text-xs text-stone-500 mt-1">' + item.desc + '</p></div></div>';
+          '<div class="p-4"><span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">' + item.tag + '</span><p class="text-sm font-bold text-forest-950 mt-0.5">' + item.title + '</p><p class="text-xs text-stone-500 mt-1">' + item.desc + '</p></div></div>';
       }).join('');
     }
 
@@ -842,8 +830,8 @@
       document.querySelectorAll('.gallery-filter-btn').forEach(function (btn) {
         var isActive = btn.getAttribute('data-gallery-filter') === cat;
         btn.className = isActive
-          ? 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase bg-forest-900 text-amber-400 cursor-pointer'
-          : 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer';
+          ? 'gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase bg-forest-900 text-amber-400 cursor-pointer'
+          : 'gallery-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold uppercase bg-white border border-stone-300 text-stone-700 cursor-pointer';
       });
       renderGallery();
     }
@@ -853,8 +841,8 @@
       document.querySelectorAll('.res-cat-btn').forEach(function (btn) {
         var isMatch = btn.getAttribute('data-res-cat') === cat;
         btn.className = isMatch
-          ? 'res-cat-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase bg-amber-500 text-forest-950 cursor-pointer'
-          : 'res-cat-btn px-4 py-2 rounded-xl text-xs font-bold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer';
+          ? 'res-cat-btn px-3 py-2 rounded-xl text-xs font-bold uppercase bg-amber-500 text-forest-950 cursor-pointer'
+          : 'res-cat-btn px-3 py-2 rounded-xl text-xs font-semibold uppercase bg-forest-950 text-stone-300 border border-emerald-800/70 cursor-pointer';
       });
       renderResultsTable();
     }
@@ -871,20 +859,20 @@
       });
 
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 px-4 text-center text-stone-400">Belum ada data result untuk kategori/kata kunci ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-6 px-4 text-center text-stone-400">Belum ada data result untuk filter ini.</td></tr>';
         return;
       }
 
       tbody.innerHTML = rows.map(function (r) {
         return '<tr class="hover:bg-forest-800/50 transition-colors">' +
-          '<td class="py-3.5 px-4 font-display text-lg font-extrabold text-amber-400">#' + r.rank + '</td>' +
-          '<td class="py-3.5 px-4 font-mono text-xs font-bold text-emerald-300">' + r.bib + '</td>' +
-          '<td class="py-3.5 px-4 font-bold text-white">' + r.name + '</td>' +
-          '<td class="py-3.5 px-4 text-stone-300 text-xs">' + r.category + '</td>' +
-          '<td class="py-3.5 px-4 font-mono font-bold text-white">' + r.time + '</td>' +
-          '<td class="py-3.5 px-4 text-stone-300 text-xs">' + r.pace + '</td>' +
-          '<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">' + (r.status || 'FINISHER') + '</span></td>' +
-          '<td class="py-3.5 px-4 text-right"><button type="button" onclick="openCertByBib(\'' + r.bib + '\')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-forest-950 font-extrabold text-xs cursor-pointer">Sertifikat</button></td>' +
+          '<td class="py-3 px-3 font-display text-base font-extrabold text-amber-400">#' + r.rank + '</td>' +
+          '<td class="py-3 px-3 font-mono text-xs font-bold text-emerald-300">' + r.bib + '</td>' +
+          '<td class="py-3 px-3 font-bold text-white">' + r.name + '</td>' +
+          '<td class="py-3 px-3 text-stone-300 text-xs">' + r.category + '</td>' +
+          '<td class="py-3 px-3 font-mono text-xs font-bold text-white">' + r.time + '</td>' +
+          '<td class="py-3 px-3 text-stone-300 text-xs">' + r.pace + '</td>' +
+          '<td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">' + (r.status || 'FINISHER') + '</span></td>' +
+          '<td class="py-3 px-3 text-right"><button type="button" onclick="openCertByBib(\'' + r.bib + '\')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-xs cursor-pointer">Sertifikat</button></td>' +
           '</tr>';
       }).join('');
     }
@@ -941,7 +929,7 @@
       document.getElementById('bib-number-display').textContent = catInfo[cat].prefix + '-' + num;
       var badge = document.getElementById('bib-status-badge');
       badge.textContent = 'TERDAFTAR ✓';
-      badge.className = 'px-3 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold uppercase';
+      badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold uppercase';
       document.getElementById('bib-actions-box').classList.remove('hidden');
     });
 
