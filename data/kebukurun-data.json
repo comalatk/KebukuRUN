@@ -1,7 +1,7 @@
 {
   "event": {
     "name": "KebukuRUN 2027",
-    "dateLabel": "MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, PERKEBUNAN DAN SAWAH KEBUKURAN",
+    "dateLabel": "MINGGU, 16 AGUSTUS 2027 • KAWASAN DESA, BANTAR DAN SAWAH KEBUKURAN",
     "countdownTarget": "2027-08-16T05:30:00+07:00",
     "rpcDate": "Sabtu, 15 Agustus 2027 • 09.00 – 16.00 WIB",
     "raceDate": "Minggu, 16 Agustus 2027"
@@ -14,7 +14,7 @@
       "split": "85% Road Desa • 15% Jalur Santai",
       "elev": "~6 m",
       "cot": "1 Jam",
-      "start": "06.45 WIB",
+      "start": "06.00 WIB",
       "coords": [
         [-6.8912, 109.5385],
         [-6.8895, 109.5410],
@@ -30,7 +30,7 @@
       "split": "55% Road • 45% Trail",
       "elev": "~9 m",
       "cot": "1 Jam 30 Menit",
-      "start": "06.15 WIB",
+      "start": "05.45 WIB",
       "coords": [
         [-6.8912, 109.5385],
         [-6.8880, 109.5425],
@@ -71,7 +71,7 @@
       "category": "trail",
       "tag": "5 KM Road To Trail",
       "title": "Jalur Kebun & Pematang Hijau",
-      "desc": "Sensasi berpindah dari lintasan aspal menuju jalur setapak kebun yang rindang dan penuh nuansa alam.",
+      "desc": "Sensasi berpindah dari lintasan aspal menuju jalur setapak bantar yang rindang dan penuh nuansa alam.",
       "imageUrl": ""
     },
     {
